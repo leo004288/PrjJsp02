@@ -3,7 +3,6 @@ package db;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class dbHandler {
@@ -17,12 +16,12 @@ public class dbHandler {
 		Class.forName(driver);
 		Connection conn = DriverManager.getConnection(url, dbuid, dbpwd);
 		String sql  = "";
-		       sql += "INSERT INTO TUSER VALUSE (?, ?, ?) ";
+		       sql += "INSERT INTO TUSER VALUES (?, ?, ?) ";
 		       
 		PreparedStatement pstmt = conn.prepareStatement(sql);
 		pstmt.setString(1, userid);
-		pstmt.setString(1, username);
-		pstmt.setString(1, email);
+		pstmt.setString(2, username);
+		pstmt.setString(3, email);
 		
 		int aftcnt = pstmt.executeUpdate();
 		
