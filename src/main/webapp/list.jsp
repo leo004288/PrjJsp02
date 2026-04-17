@@ -1,3 +1,4 @@
+<%@page import="java.sql.DriverManager"%>
 <%@page import="java.sql.PreparedStatement"%>
 <%@page import="java.sql.ResultSet"%>
 <%@page import="java.sql.Connection"%>
@@ -7,18 +8,18 @@
 	// name = "username"
 	request.setCharacterEncoding("utf-8"); // 
 	String username =  request.getParameter("username");
-	//db
-	String driver = "oracle.jdbc.oracleDriver";
+	//db 조회
+	String driver = "oracle.jdbc.driver.OracleDriver";
 	String url    = "jdbc:oracle:thin:@127.0.0.1:1521:xe";
 	String dbuid  = "sky";
 	String dbpwd  = "1234";
 	
 	Class.forName(driver);
 	Connection conn = DriverManager.getConnection(url, dbuid, dbpwd);
-	String sql = "";
-	        sql += "SELECT * From tuser ";
-	        sql += "WHERE username LIKE ? ";
-	PreparedStatement pstmt = conn.preparedStatement(sql);
+	String sql  = "";
+	       sql += "SELECT * From tuser ";
+	       sql += "WHERE username LIKE ? ";
+	PreparedStatement pstmt = conn.prepareStatement(sql);
 	pstmt.setString(1, "%"+ username + "%");
 	
 	ResultSet rs  = pstmt.executeQuery(); 
@@ -26,7 +27,7 @@
 	while (rs.next()) {
 		String userid = rs.getString("userid");
 		String ousername = rs.getString("username");
-		String email = rs.getString("userid");
+		String email = rs.getString("email");
 		
 		tag += "<li>"+ userid + "," + ousername + "," + email+ "</li>";
 	
@@ -46,6 +47,6 @@
 <body>
 	<h2>List jsp</h2>
 	<p>검색할 이름:<%= username %></p>
-	<ul><%=tag %></ul>
+	<ul><%= tag %></ul>
 </body>
 </html>
