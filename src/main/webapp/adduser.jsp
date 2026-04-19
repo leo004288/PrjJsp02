@@ -16,12 +16,12 @@
  	dbHandler db = new dbHandler();
  	db.addUser(userid, username, email);
  	
- 	response.sendRedirect("http://localhost:8080/PrjJsp02/");
+ 	response.sendRedirect("http://localhost:8080/PrjJsp02/"); 
  	
  	System.out.println(userid);
  	System.out.println(username);
  	System.out.println(email);
- 
+ 	out.print(username);
  %>   
        
 <!DOCTYPE html>

@@ -16,18 +16,19 @@
 	
 	Class.forName(driver);
 	Connection conn = DriverManager.getConnection(url, dbuid, dbpwd);
+	
 	String sql  = "";
 	       sql += "SELECT * From tuser ";
 	       sql += "WHERE username LIKE ? ";
 	PreparedStatement pstmt = conn.prepareStatement(sql);
 	pstmt.setString(1, "%"+ username + "%");
-	
 	ResultSet rs  = pstmt.executeQuery(); 
+	
 	String    tag = "";
 	while (rs.next()) {
-		String userid = rs.getString("userid");
+		String userid    = rs.getString("userid");
 		String ousername = rs.getString("username");
-		String email = rs.getString("email");
+		String email     = rs.getString("email");
 		
 		tag += "<li>"+ userid + "," + ousername + "," + email+ "</li>";
 	
@@ -46,7 +47,8 @@
 </head>
 <body>
 	<h2>List jsp</h2>
-	<p>검색할 이름:<%= username %></p>
+	<p>검색한 이름:<%= username %></p>
 	<ul><%= tag %></ul>
+	<a href="index.html"><button>돌아가기</button></a>
 </body>
 </html>
